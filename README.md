@@ -8,9 +8,11 @@
   <img src="https://img.shields.io/badge/Electron-45.7.0-355349?style=flat-square" alt="Electron 45.7.0">
   <img src="https://img.shields.io/badge/Release_candidate-1.3.5--rc.1-426859?style=flat-square" alt="Release candidate 1.3.5-rc.1">
 </p>
-<p align="center"><a href="#workspace">Workspace</a> · <a href="#gallery">Gallery</a> · <a href="#architecture">Architecture</a> · <a href="#build-locally">Build</a> · <a href="#privacy--security">Privacy &amp; security</a> · <a href="#release-status">Release status</a></p>
+<p align="center"><a href="#workspace">Workspace</a> · <a href="#gallery">Gallery</a> · <a href="#architecture">Architecture</a> · <a href="#build-locally">Build</a> · <a href="#privacy--security">Privacy &amp; security</a> · <a href="#release-status">Download</a></p>
 
-> **Public source repository · release candidate.** Reconstructed from the 1.3.4 AppImage, with security and privacy improvements. The downloadable AppImage has not been released. Public redistribution rights, third-party licensing and runtime privacy checks remain under review.
+> **Public prerelease · Linux x86-64.** Reconstructed from the 1.3.4 AppImage, with security and privacy improvements. This is a test candidate, not a stable or security-certified release. See the release notes and limitations before use.
+
+<p align="center"><strong><a href="https://github.com/EDER1002/Pupitre/releases/tag/v1.3.5-rc.1">Download for Linux ↗</a></strong> · <a href="https://github.com/EDER1002/Pupitre/releases/download/v1.3.5-rc.1/SHA256SUMS.txt">SHA-256 checksum</a> · <a href="https://eder1002.github.io/pupitre-web/">Official website</a></p>
 
 ## Workspace
 
@@ -102,7 +104,22 @@ See the [candidate privacy notice](docs/PRIVACY.md), [security policy](SECURITY.
 
 ## Release status
 
-**1.3.5-rc.1 — source available; binary distribution pending.** There is no official download for this candidate yet. See the [release checklist](docs/RELEASE-CHECKLIST.md) for outstanding privacy, rights, licensing, runtime and build-chain checks. The previous AppImage is not included in this repository.
+**1.3.5-rc.1 — public prerelease for testing.** [Release notes and matching source](https://github.com/EDER1002/Pupitre/releases/tag/v1.3.5-rc.1).
+
+| Asset | Purpose |
+|---|---|
+| [Linux x86-64 AppImage](https://github.com/EDER1002/Pupitre/releases/download/v1.3.5-rc.1/Pupitre-1.3.5-rc.1-x86_64.AppImage) | Desktop application |
+| [SHA256SUMS.txt](https://github.com/EDER1002/Pupitre/releases/download/v1.3.5-rc.1/SHA256SUMS.txt) | Integrity verification |
+
+Download both files into the same folder and verify before running:
+
+```bash
+sha256sum -c SHA256SUMS.txt
+chmod +x Pupitre-1.3.5-rc.1-x86_64.AppImage
+./Pupitre-1.3.5-rc.1-x86_64.AppImage
+```
+
+Test with a fresh profile and sample data. Authenticated integrations, actual consent dialogs and other release gates must not be assumed verified from the unit tests. See the [release checklist](docs/RELEASE-CHECKLIST.md) for the recorded status. No promise of stable operation or comprehensive security is made.
 
 ## Documentation
 

@@ -17,5 +17,6 @@
 - [x] Independent Gitleaks scan of the original 119-file Git index on 2026-12-09: no findings. Repeat on the final publication tree; review any findings locally and redact values.
 - [x] GitHub Actions passed on main and on the rebased Dependabot checkout PR on 2026-12-09.
 - [ ] Review action pins and dependency updates before merging; Dependabot npm remains pending (minimatch cooldown).
-- [ ] Provide actual screenshots using a clean profile; no personal information.
-- [ ] Publish matching source, AppImage, SHA256SUMS.txt and known limitations as a prerelease only after approval.
+- [x] Publish actual cropped screenshots from a clean demo profile without connected accounts.
+- [x] Public prerelease created on 2026-12-09; AppImage and checksum uploaded and local/remote digests compared successfully.
+- [ ] Record final authorization and corresponding-source/license review, and complete pending functional/privacy checks. Public release status alone does not close these gates. If unresolved, suspend binary distribution; if source rights are uncertain, restrict source access as well.
