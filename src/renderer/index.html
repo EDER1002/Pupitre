@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Pupitre</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' pupitre: data: blob: https:; media-src 'self' pupitre: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self' pupitre:; frame-src https://music.youtube.com; object-src 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/skins.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <nav class="rail" aria-label="Secciones">
+      <div class="rail-logo" title="Pupitre"><img src="icon.png" alt="" width="34" height="34"></div>
+      <div class="rail-nav" role="tablist">
+        <span class="rail-indicator" aria-hidden="true"></span>
+        <button class="rail-btn" data-view="board" role="tab" title="Tablero (1)"><span class="rail-ico"></span><span class="rail-lbl">Tablero</span></button>
+        <button class="rail-btn" data-view="agenda" role="tab" title="Agenda (2)"><span class="rail-ico"></span><span class="rail-lbl">Agenda</span></button>
+        <button class="rail-btn" data-view="notes" role="tab" title="Notas (3)"><span class="rail-ico"></span><span class="rail-lbl">Notas</span></button>
+        <button class="rail-btn" data-view="assistant" role="tab" title="Asistente (Ctrl+K)"><span class="rail-ico"></span><span class="rail-lbl">Claude</span></button>
+      </div>
+      <button class="rail-btn rail-settings" id="openSettings" title="Ajustes (Ctrl+,)"><span class="rail-ico"></span><span class="rail-lbl">Ajustes</span></button>
+    </nav>
+
+    <main class="workspace">
+      <canvas class="fx-3d" id="fx3d" aria-hidden="true" hidden></canvas>
+      <canvas class="fx-rain" id="fxRain" aria-hidden="true"></canvas>
+      <svg class="fx-drip" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H600V2.2C520 2.2 470 2.4 466 4.5C463 6.5 463.5 12 461 12C458.5 12 459 6.5 456.5 4.5C452 2.4 330 2.2 262 2.4C255 2.5 254 4 253 8C252 13 252.5 25 249.5 25C246.5 25 247 13 246 8C245 4 243 2.5 236 2.4C150 2.2 104 2.3 99 3.8C96.5 4.8 96 8 94.5 8C93 8 93 4.8 90.5 3.8C86 2.3 40 2.2 0 2.2Z"/>
+        <circle class="drop" cx="249.5" cy="30" r="2.2"/>
+      </svg>
+      <header class="topbar">
+        <div class="heading">
+          <h1 id="viewTitle">Tablero</h1>
+          <p id="viewSub"></p>
+        </div>
+        <div class="topbar-actions">
+          <label class="search" id="boardSearchWrap">
+            <span class="search-ico"></span>
+            <input id="boardSearch" type="search" placeholder="Filtrar tareas" autocomplete="off" spellcheck="false">
+            <kbd>Ctrl F</kbd>
+          </label>
+          <button class="btn btn-primary" id="newTaskBtn"><span class="btn-ico"></span><span>Nueva tarea</span></button>
+          <div class="mini-player" id="miniPlayer" data-state="idle">
+            <button class="mp-art" id="mpArt" title="Mostrar YouTube Music">
+              <img id="mpImg" alt="">
+              <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+            </button>
+            <div class="mp-meta">
+              <span class="mp-title" id="mpTitle">YouTube Music</span>
+              <span class="mp-artist" id="mpArtist">Elige algo para escuchar</span>
+            </div>
+            <div class="mp-ctrls">
+              <button class="icon-btn sm" data-ytm="prev" title="Anterior"></button>
+              <button class="icon-btn sm mp-play" data-ytm="toggle" title="Reproducir o pausar"></button>
+              <button class="icon-btn sm" data-ytm="next" title="Siguiente"></button>
+            </div>
+            <span class="mp-progress" id="mpProgress"></span>
+          </div>
+          <button class="icon-btn" id="toggleMusic" title="Panel de música (Ctrl+M)"></button>
+        </div>
+      </header>
+
+      <div class="views">
+        <section class="view" id="view-board" data-view="board" aria-label="Tablero"></section>
+        <section class="view" id="view-agenda" data-view="agenda" aria-label="Agenda" hidden></section>
+        <section class="view" id="view-notes" data-view="notes" aria-label="Notas" hidden></section>
+        <section class="view" id="view-assistant" data-view="assistant" aria-label="Asistente" hidden></section>
+      </div>
+    </main>
+
+    <aside class="music" id="music" aria-label="YouTube Music">
+      <div class="music-resize" id="musicResize" title="Arrastra para cambiar el ancho"></div>
+      <div class="music-inner">
+        <header class="music-head">
+          <span class="music-title"><span class="music-dot"></span>YouTube Music</span>
+          <button class="music-back" id="musicBack" hidden title="Este panel quedó en YouTube normal">Volver a YouTube Music</button>
+          <span class="music-ads" id="musicAds" title="Anuncios saltados por tu ytm-ad-skipper"></span>
+          <button class="icon-btn sm" id="musicReload" title="Recargar"></button>
+          <button class="icon-btn sm" id="musicClose" title="Ocultar panel (la música sigue)"></button>
+        </header>
+        <section class="deck" id="deck" data-state="idle" aria-label="Reproductor">
+          <div class="deck-plate">
+            <span class="deck-screw" style="left:8px;top:8px"></span><span class="deck-screw" style="right:8px;top:8px"></span>
+            <span class="deck-screw" style="left:8px;bottom:8px"></span><span class="deck-screw" style="right:8px;bottom:8px"></span>
+            <div class="deck-brand"><b>PUPITRE</b><small>DECK·01 · AUDIO UNIT</small></div>
+            <div class="deck-term">root@pupitre:~/musica$ <span>reproducir</span></div>
+            <div class="deck-screen">
+              <canvas id="deckArt" width="44" height="44" aria-hidden="true"></canvas>
+              <img id="deckImg" alt="">
+              <canvas id="deckRain" aria-hidden="true"></canvas>
+              <span class="deck-glare"></span>
+              <span class="deck-nosignal">SIN SEÑAL</span>
+            </div>
+            <div class="deck-kicker">Now playing</div>
+            <div class="deck-lcd"><div class="deck-marquee"><span id="deckTitle">ESPERANDO SEÑAL</span></div></div>
+            <div class="deck-artist" id="deckArtist">Elige algo en YouTube Music</div>
+            <div class="deck-progress"><i id="deckProg"></i></div>
+            <div class="deck-status"><span class="deck-lbl">STATUS</span><i class="led" data-led="play" title="Sonando"></i><i class="led" data-led="ad" title="Saltando anuncio"></i><i class="led" data-led="pause" title="En pausa"></i><span class="deck-ads" id="deckAds"></span></div>
+            <div class="deck-btns">
+              <button data-deck="prev" title="Anterior"><span class="cap"></span><small>PREV</small></button>
+              <button data-deck="toggle" title="Reproducir o pausar"><span class="cap"></span><small>PLAY</small></button>
+              <button data-deck="next" title="Siguiente"><span class="cap"></span><small>NEXT</small></button>
+            </div>
+            <div class="deck-knob" id="deckKnob" role="slider" aria-label="Volumen" aria-valuemin="0" aria-valuemax="100" tabindex="0" title="Volumen: gira con la rueda del mouse o arrastra">
+              <span class="knob-dial"><i></i></span><small>VOL</small>
+              <span class="deck-volbar" aria-hidden="true"></span>
+            </div>
+            <div class="deck-vents" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <svg class="deck-drop" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 0C10 0 2 11 2 17a8 8 0 0016 0C18 11 10 0 10 0Z"/></svg>
+          </div>
+        </section>
+        <div class="music-body" id="musicBody"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="modalRoot"></div>
+  <canvas class="fx-confetti" id="fxConfetti" aria-hidden="true" hidden></canvas>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

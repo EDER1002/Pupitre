@@ -1,0 +1,46 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+secretos.json
+datos.json
+*.AppImage
+*.log
+*.pem
+*.key
+*.bundle
+
+
+# Private application state and credentials
+secretos.json*
+datos.json*
+copia-*.json
+ventana.json*
+imagenes/
+profile/
+user-data/
+userData/
+backups/
+logs/
+.obsidian/
+Cookies*
+Login Data*
+Local Storage/
+Session Storage/
+IndexedDB/
+Network/
+client_secret*.json
+credentials*.json
+service-account*.json
+token.json*
+*.p12
+*.pfx
+*.sqlite*
+*.db
+*.bak
+*.tmp
+*.zip
+*.tar.gz
+*.7z
+.npmrc

@@ -1,0 +1,20 @@
+# Release gates — 1.3.5-rc.1
+
+## Verified locally on 2026-12-09
+
+- [x] Lockfile-based installation; 32 JavaScript syntax checks and 15 unit tests.
+- [x] Build AppImage for Linux x86-64; check SHA-256 and compare extracted source, assets and licenses.
+- [x] Local pattern-based scan: 114 project files / 97 packaged files; no findings in scanned files.
+- [x] npm production scan: zero findings; full scan: zero high/critical, eight moderate development findings. GHSA-c6wh-w8c3-cv3g remains in a packaging dependency chain. No forced downgrade.
+- [x] Collect notices and verify Electron/Chromium license files.
+
+## Before public distribution
+
+- [ ] Verify actual desktop consent and cancellation behavior with an isolated profile; verify local task and notes operations and persistence.
+- [ ] Review provider data handling, OAuth scopes and Google API policy, linked-task data flows, and embedded YouTube Music sign-in. Align live privacy website with the version actually distributed.
+- [ ] Confirm rights to distribute source/assets and third-party license compliance, including DOMPurify MPL secondary-license conditions, matching source, and font notices. Preserve attribution.
+- [ ] Review or mitigate remaining build findings; record acceptance and scope. Confirm no vulnerable build-only dependencies are included in the app.
+- [ ] Scan the exact staged source with an independent secrets scanner. Review any findings locally before uploading; no raw secret values in reports.
+- [ ] Verify CI on GitHub before marking it passing; review action pins and dependency updates.
+- [ ] Provide actual screenshots using a clean profile; no personal information.
+- [ ] Publish matching source, AppImage, SHA256SUMS.txt and known limitations as a prerelease only after approval.

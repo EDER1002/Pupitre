@@ -1,0 +1,7 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const os=require('node:os');const path=require('node:path');const Module=require('node:module');
+const load=Module._load;let Obsidian;try{Module._load=function(id,...args){if(id==='electron')return {shell:{}};return load.call(this,id,...args)};({Obsidian}=require('../src/main/obsidian'))}finally{Module._load=load}
+function fixture(t){const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pupitre-vault-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));const vault=path.join(dir,'vault');fs.mkdirSync(vault);return {dir,vault,o:new Obsidian({settings:{vaultPath:vault}})}}
+test('vault accepts valid new child paths',t=>{const {vault,o}=fixture(t);assert.equal(o.abs('notes/new.md'),path.join(vault,'notes/new.md'))});
+test('vault blocks traversal',t=>{const {o}=fixture(t);assert.throws(()=>o.abs('../outside.md'));});
+test('vault blocks symlink to external file and parent directory',t=>{const {dir,vault,o}=fixture(t);fs.writeFileSync(path.join(dir,'external.md'),'test');fs.symlinkSync(path.join(dir,'external.md'),path.join(vault,'file.md'));fs.symlinkSync(dir,path.join(vault,'link'));assert.throws(()=>o.abs('file.md'));assert.throws(()=>o.abs('link/new.md'));});
+test('unconfigured vault never resolves current directory',()=>{assert.throws(()=>new Obsidian({settings:{vaultPath:''}}).abs('file.md'));});
