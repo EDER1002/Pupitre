@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/Electron-45.7.0-355349?style=flat-square" alt="Electron 45.7.0">
   <img src="https://img.shields.io/badge/Release_candidate-1.3.5--rc.1-426859?style=flat-square" alt="Release candidate 1.3.5-rc.1">
 </p>
-<p align="center"><a href="#workspace">Workspace</a> · <a href="#architecture">Architecture</a> · <a href="#build-locally">Build</a> · <a href="#privacy--security">Privacy &amp; security</a> · <a href="#release-status">Release status</a></p>
+<p align="center"><a href="#workspace">Workspace</a> · <a href="#gallery">Gallery</a> · <a href="#architecture">Architecture</a> · <a href="#build-locally">Build</a> · <a href="#privacy--security">Privacy &amp; security</a> · <a href="#release-status">Release status</a></p>
 
 > **Public source repository · release candidate.** Reconstructed from the 1.3.4 AppImage, with security and privacy improvements. The downloadable AppImage has not been released. Public redistribution rights, third-party licensing and runtime privacy checks remain under review.
 
@@ -25,7 +25,26 @@ Pupitre brings planning, writing and optional connected services into a single L
 | **05 / Music** | Embedded YouTube Music panel; sign-in compatibility remains under review |
 | **06 / Appearance** | Customizable themes and optional 3D effects |
 
-*The banner is an original conceptual illustration, not a screenshot. Actual screenshots will be added after testing with a clean profile.*
+*The banner is an original conceptual illustration, not a screenshot. See the real interface below.*
+
+## Gallery
+
+Real screenshots of the Linux release candidate, captured with a clean demo profile. Images are cropped to focus on the workspace; no interface elements have been generated or retouched.
+
+### Board
+
+![Pupitre task board with sample cards](docs/media/gallery/board.webp)
+
+*Kanban task management with sample tasks, priorities, due dates and optional animated 3D effects.*
+
+<table>
+<tr><td width="50%"><strong>Agenda</strong><br><img src="docs/media/gallery/agenda.webp" alt="Monthly agenda with local sample tasks" width="100%"></td><td width="50%"><strong>Notes</strong><br><img src="docs/media/gallery/notes.webp" alt="Obsidian vault connection screen" width="100%"></td></tr>
+<tr><td>Monthly calendar and upcoming local tasks. Google Calendar is not connected in this demo.</td><td>Local Obsidian vault setup; no personal vault is connected.</td></tr>
+<tr><td><strong>AI assistant</strong><br><img src="docs/media/gallery/assistant.webp" alt="AI assistant setup screen without credentials" width="100%"></td><td><strong>Appearance and settings</strong><br><img src="docs/media/gallery/settings.webp" alt="Theme selection and AI configuration" width="100%"></td></tr>
+<tr><td>Bring-your-own-key setup and privacy notice. No authenticated AI session is demonstrated.</td><td>Four theme choices, animation controls and provider configuration.</td></tr>
+</table>
+
+*These screenshots demonstrate the interface, not authenticated service functionality or completed runtime privacy testing.*
 
 ## Architecture
 
@@ -65,7 +84,7 @@ The AppImage is generated in `dist/`. This command does not publish a release. A
 | AppImage | Linux x86-64, built and SHA-256 verified |
 | Packaged content | Source, assets and licenses compared against the build inputs |
 | Local source and package scan | 114 project files / 97 packaged files; no findings in scanned scope |
-| Independent Gitleaks scan | 119 tracked files before the documentation redesign; no findings |
+| Independent Gitleaks scan | 120 tracked files after the documentation redesign; no findings |
 | npm production audit | 0 findings at time of scan |
 | npm full audit | 8 moderate build-chain findings; 0 high/critical at time of scan |
 | GitHub Actions | Main and updated Dependabot PR checks passed |
