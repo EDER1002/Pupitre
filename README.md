@@ -1,27 +1,37 @@
-<p align="center"><img src="assets/icon-128.png" width="96" alt="Pupitre icon"></p>
+<p align="center"><img src="docs/media/pupitre-banner.svg" width="100%" alt="Pupitre — One workspace. A clearer mind."></p>
 
 <h1 align="center">Pupitre</h1>
-<p align="center"><strong>One workspace. Your tasks, notes, calendar and focus.</strong></p>
-<p align="center">Linux desktop · Local-first · Electron · GPL-2.0-only</p>
+<p align="center"><strong>A local-first desktop workspace for tasks, notes, calendar and focus.</strong></p>
+<p align="center">
+  <a href="https://github.com/EDER1002/Pupitre/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/EDER1002/Pupitre/actions/workflows/ci.yml/badge.svg?branch=main" alt="Source checks on main"></a>
+  <img src="https://img.shields.io/badge/Linux-x86--64-243D32?style=flat-square" alt="Linux x86-64">
+  <img src="https://img.shields.io/badge/Electron-45.7.0-355349?style=flat-square" alt="Electron 45.7.0">
+  <img src="https://img.shields.io/badge/Release_candidate-1.3.5--rc.1-426859?style=flat-square" alt="Release candidate 1.3.5-rc.1">
+</p>
+<p align="center"><a href="#workspace">Workspace</a> · <a href="#architecture">Architecture</a> · <a href="#build-locally">Build</a> · <a href="#privacy--security">Privacy &amp; security</a> · <a href="#release-status">Release status</a></p>
 
-> **Release candidate 1.3.5-rc.1 — not yet published.** Reconstructed from the 1.3.4 AppImage, with security and privacy improvements. Public distribution remains subject to the release checklist.
+> **Public source repository · release candidate.** Reconstructed from the 1.3.4 AppImage, with security and privacy improvements. The downloadable AppImage has not been released. Public redistribution rights, third-party licensing and runtime privacy checks remain under review.
 
 ## Workspace
 
+Pupitre brings planning, writing and optional connected services into a single Linux desktop workspace. Core tasks and notes are stored locally; connected services are optional and have external data flows.
+
 | Module | What it offers |
 |---|---|
-| Tasks | Kanban, priorities, checklists, dates and attachments |
-| Notes | Markdown and local Obsidian vault integration |
-| Calendar | Google Calendar through user-configured OAuth |
-| AI | Anthropic and NVIDIA, using your own API key and explicit consent |
-| Music | Embedded YouTube Music panel |
-| Appearance | Customizable themes and optional 3D effects |
+| **01 / Tasks** | Kanban, priorities, checklists, dates and attachments |
+| **02 / Notes** | Markdown and local Obsidian vault integration |
+| **03 / Calendar** | Google Calendar through user-configured OAuth |
+| **04 / AI assistant** | Anthropic and NVIDIA, using your own API key and explicit consent |
+| **05 / Music** | Embedded YouTube Music panel; sign-in compatibility remains under review |
+| **06 / Appearance** | Customizable themes and optional 3D effects |
+
+*The banner is an original conceptual illustration, not a screenshot. Actual screenshots will be added after testing with a clean profile.*
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    UI[Renderer] --> Bridge[Preload bridge]
+    UI[Renderer: HTML / CSS / JS] --> Bridge[Preload bridge]
     Bridge --> Main[Electron main process]
     Main --> Local[Local data and vault]
     Main --> Keyring[OS keyring / safeStorage]
@@ -30,6 +40,8 @@ flowchart LR
     Consent --> AI[Configured AI provider]
     UI --> Music[Separate music session]
 ```
+
+The application uses Electron with a preload bridge, local persistence and optional network integrations. The assistant has consent gates for requests and tool invocations; direct AI calendar-reading tools are disabled in this candidate. Local task and note storage is not automatically encrypted by credential protection.
 
 ## Build locally
 
@@ -42,23 +54,51 @@ npm test
 npm run dist
 ```
 
-The AppImage is generated in `dist/`. This command does not publish a release. A lockfile supports repeatable dependency installation; byte-for-byte reproducibility has not been established.
+The AppImage is generated in `dist/`. This command does not publish a release. A lockfile supports repeatable dependency installation; byte-for-byte reproducibility has not been established. No service credentials are required to build.
 
-## Verified candidate results
+## Validation
 
-On 2026-12-09, the local build passed 32 JavaScript syntax checks and 15 unit tests. The license-inclusive AppImage was built and its SHA-256 checked. The local pattern-based scanner reported no findings in 114 source files and 97 packaged files (excluding dependencies and build directories). npm reported zero production findings and eight moderate development findings associated with the packaging dependency chain. These results are not a comprehensive security audit. The earlier candidate passed five initial desktop checks; the new consent dialogs and authenticated integrations are not yet verified. CI configuration is provided but has not run on GitHub yet.
+| Evidence (2026-12-09) | Result |
+|---|---|
+| JavaScript syntax checks | 32 files passed |
+| Automated unit tests | 15 passed |
+| AppImage | Linux x86-64, built and SHA-256 verified |
+| Packaged content | Source, assets and licenses compared against the build inputs |
+| Local source and package scan | 114 project files / 97 packaged files; no findings in scanned scope |
+| Independent Gitleaks scan | 119 tracked files before the documentation redesign; no findings |
+| npm production audit | 0 findings at time of scan |
+| npm full audit | 8 moderate build-chain findings; 0 high/critical at time of scan |
+| GitHub Actions | Main and updated Dependabot PR checks passed |
 
-## Privacy and security
+These are dated checks, not a comprehensive security certification. The earlier candidate passed five initial desktop checks. Authenticated integrations and new consent dialogs still need real desktop testing. The build-chain findings and Dependency Bot npm update failure remain tracked in the [release checklist](docs/RELEASE-CHECKLIST.md).
 
-No credentials are required to build. Use your own service credentials at runtime. The candidate requires a secure OS keyring for credential writes, requests consent before assistant requests and tool calls, and blocks direct AI calendar reading. External integrations transmit data to their respective providers. See [privacy](docs/PRIVACY.md), [security policy](SECURITY.md), and [release checklist](docs/RELEASE-CHECKLIST.md).
+## Privacy & security
 
-## Project documentation
+- Credential writes require a secure OS keyring.
+- AI requests and tool invocations require explicit consent; approved tool results may be sent to the configured provider.
+- Direct AI calendar reading is disabled; normal Google Calendar integration is retained.
+- External services have their own privacy practices; the embedded music session and Google OAuth require further review.
 
-- [Third-party notices](docs/THIRD-PARTY.md)
-- [Recovery notes](docs/RECOVERY.md)
-- [Change log](CHANGELOG.md)
-- [Contributing](CONTRIBUTING.md)
+See the [candidate privacy notice](docs/PRIVACY.md), [security policy](SECURITY.md) and [third-party notices](docs/THIRD-PARTY.md). Do not include private notes, API keys, OAuth tokens or account information in public issues.
+
+## Release status
+
+**1.3.5-rc.1 — source available; binary distribution pending.** There is no official download for this candidate yet. See the [release checklist](docs/RELEASE-CHECKLIST.md) for outstanding privacy, rights, licensing, runtime and build-chain checks. The previous AppImage is not included in this repository.
+
+## Documentation
+
+| Document | Purpose |
+|---|---|
+| [Recovery notes](docs/RECOVERY.md) | Source provenance and recovery limitations |
+| [Third-party notices](docs/THIRD-PARTY.md) | Attribution and licensing inventory |
+| [Change log](CHANGELOG.md) | Version history |
+| [Contributing](CONTRIBUTING.md) | Contribution guidance |
+| [Security](SECURITY.md) | Private vulnerability reporting |
 
 ## License
 
-The recovered application metadata declares GPL-2.0-only. See [LICENSE](LICENSE) and [third-party notices](docs/THIRD-PARTY.md). Rights to redistribute the recovered code and assets and the compatibility of bundled components must be confirmed before a public release. The old AppImage is not part of this repository.
+The recovered application metadata declares GPL-2.0-only. See [LICENSE](LICENSE) and [third-party notices](docs/THIRD-PARTY.md). Rights to redistribute the recovered code and assets and the compatibility of bundled components must still be confirmed; the declared license alone does not establish those rights.
+
+---
+
+<p align="center"><strong>PUPITRE / FOCUS WORKSPACE</strong><br>Maintained by <a href="https://github.com/EDER1002">EDER1002</a></p>

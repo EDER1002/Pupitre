@@ -8,13 +8,14 @@
 - [x] npm production scan: zero findings; full scan: zero high/critical, eight moderate development findings. GHSA-c6wh-w8c3-cv3g remains in a packaging dependency chain. No forced downgrade.
 - [x] Collect notices and verify Electron/Chromium license files.
 
-## Before public distribution
+## Before binary distribution and continued public redistribution
 
 - [ ] Verify actual desktop consent and cancellation behavior with an isolated profile; verify local task and notes operations and persistence.
 - [ ] Review provider data handling, OAuth scopes and Google API policy, linked-task data flows, and embedded YouTube Music sign-in. Align live privacy website with the version actually distributed.
-- [ ] Confirm rights to distribute source/assets and third-party license compliance, including DOMPurify MPL secondary-license conditions, matching source, and font notices. Preserve attribution.
+- [ ] Confirm rights to distribute source/assets and third-party license compliance, including DOMPurify MPL secondary-license conditions, matching source, icon/artwork provenance, and font notices. Preserve attribution. If rights are uncertain, return the repository to private pending review.
 - [ ] Review or mitigate remaining build findings; record acceptance and scope. Confirm no vulnerable build-only dependencies are included in the app.
-- [ ] Scan the exact staged source with an independent secrets scanner. Review any findings locally before uploading; no raw secret values in reports.
-- [ ] Verify CI on GitHub before marking it passing; review action pins and dependency updates.
+- [x] Independent Gitleaks scan of the original 119-file Git index on 2026-12-09: no findings. Repeat on the final publication tree; review any findings locally and redact values.
+- [x] GitHub Actions passed on main and on the rebased Dependabot checkout PR on 2026-12-09.
+- [ ] Review action pins and dependency updates before merging; Dependabot npm remains pending (minimatch cooldown).
 - [ ] Provide actual screenshots using a clean profile; no personal information.
 - [ ] Publish matching source, AppImage, SHA256SUMS.txt and known limitations as a prerelease only after approval.
