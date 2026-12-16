@@ -9,7 +9,7 @@
   "private": true,
   "dependencies": {
     "@anthropic-ai/sdk": "0.131.0",
-    "@fontsource-variable/bricolage-grotesque": "5.3.0",
+    "@fontsource-variable/bricolage-grotesque": "5.3.2",
     "@fontsource-variable/figtree": "5.3.0",
     "@fontsource-variable/jetbrains-mono": "5.3.0",
     "dompurify": "3.5.1",
